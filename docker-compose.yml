@@ -1,15 +1,15 @@
 services:
-  postgres:
+  postgresql:
     container_name: ms_pg_sql
     image: postgres
     environment:
       POSTGRES_USER: alibou
       POSTGRES_PASSWORD: alibou
-      PGDATA: /var/lib/postgresql/data
+      PGDATA: /data/postgres
     volumes:
-      - postgres:/var/lib/postgresql/data
+      - postgres:/data/postgres
     ports:
-      - 5432:5432
+      - "5432:5432"
     networks:
       - microservices-net
     restart: unless-stopped
@@ -40,7 +40,7 @@ services:
       MONGO_INITDB_ROOT_USERNAME: alibou
       MONGO_INITDB_ROOT_PASSWORD: alibou
     networks:
-      - microservices-net
+    - microservices-net
   mongo-express:
     image: mongo-express
     container_name: ms_mongo_express
